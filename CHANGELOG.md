@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -120,3 +124,10 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 ### Fixed
 - LLM advisory layer: deduplicate grounded references in explanation text to maintain consistency with `grounded_in` field (backend/app/services/llm_advisor.py)
+
+## 1.9.1 — code quality checkpoint
+
+### Changed
+- Updated TODO comment in `backend/app/services/llm_advisor.py` to accurately document current fallback behavior when `LLM_API_KEY` is set.
+- All 14 tests pass (9 decision + 5 advisor).
+- Python LLM advisory layer: grounded explanations work without LLM key; fallback is consistent with grounded mode.
