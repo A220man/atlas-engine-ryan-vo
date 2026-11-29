@@ -67,7 +67,7 @@ class LLMLayer:
                 grounded.extend(refs)
 
         if self.enabled and os.environ.get("LLM_API_KEY"):
-            # TODO: actual LLM API call when key is provisioned
+            # When LLM_API_KEY is set, fallback to grounded explanation (LLM API integration pending)
             explanation = self._fallback_explanation(decision_data, grounded)
         else:
             explanation = self._build_grounded_explanation(decision_data, grounded)
