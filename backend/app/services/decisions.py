@@ -26,7 +26,7 @@ class DesignTree:
             if prereqs.issubset(settled):
                 frontier.append(node_id)
         # Sort by question_number for deterministic ordering
-        frontier.sort(key=lambda nid: self.nodes[nid].get("question_number", 0))
+        frontier.sort(key=lambda nid: (self.nodes[nid].get("question_number", 0), nid))
         return frontier
 
     def get_pivots(self, frontier: List[str]) -> List[str]:
@@ -40,7 +40,7 @@ class DesignTree:
                 score = self._pivot_score(node_id)
                 pivot_nodes.append((node_id, score))
         # Sort by descending score, then by question_number for deterministic tiebreaker
-        pivot_nodes.sort(key=lambda x: (-x[1], self.nodes[x[0]].get("question_number", 0)))
+        pivot_nodes.sort(key=lambda x: (-x[1], self.nodes[x[0]].get("question_number", 0), x[0]))
         return [n for n, s in pivot_nodes]
 
     def _pivot_score(self, node_id: str) -> int:
