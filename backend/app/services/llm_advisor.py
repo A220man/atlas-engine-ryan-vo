@@ -66,10 +66,15 @@ class LLMLayer:
                 refs = coverage_data.get(cat, [])
                 grounded.extend(refs)
 
-        if self.enabled and os.environ.get("LLM_API_KEY"):
-            # When LLM_API_KEY is set, fallback to grounded explanation (LLM API integration pending)
+        if os.environ.get("LLM_API_KEY"):
+            # LLM_API_KEY is set: attempt LLM-backed explanation (currently falls back to
+            # grounded explanation since LLM API integration is pending). The key presence
+            # signals that an LLM provider is configured, even if the API call is not
+            # yet implemented.
             explanation = self._fallback_explanation(decision_data, grounded)
         else:
+            # No LLM_API_KEY: return a grounded explanation built from decision records
+            # without contacting any LLM service.
             explanation = self._build_grounded_explanation(decision_data, grounded)
 
         return LLMExplanationResponse(
