@@ -48,6 +48,15 @@ class DesignTree:
         return len(downstream)
 
     def _get_downstream(self, node_id: str, visited: Set[str] = None) -> Set[str]:
+        """Get all downstream decisions reachable from node_id.
+
+        Traverses the decision DAG following prerequisite edges to find
+        all decisions that depend (directly or transitively) on node_id.
+        Uses a visited set to prevent infinite recursion on cycles.
+
+        Returns:
+            Set of decision IDs that are downstream of node_id.
+        """
         if visited is None:
             visited = set()
         if node_id in visited:
